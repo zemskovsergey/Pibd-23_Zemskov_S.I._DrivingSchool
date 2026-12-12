@@ -15,6 +15,7 @@ namespace DrivingSchool
         private readonly IAttendanceRepository _attendanceRepository;
         private readonly ILessonRepository _lessonRepository;
         private readonly IExamResultRepository _examResultRepository;
+        private readonly Reports.SchoolReports _reports;
 
         public MainForm(
             IStudentRepository studentRepository,
@@ -24,7 +25,8 @@ namespace DrivingSchool
             IPaymentRepository paymentRepository,
             IAttendanceRepository attendanceRepository,
             ILessonRepository lessonRepository,
-            IExamResultRepository examResultRepository)
+            IExamResultRepository examResultRepository,
+            Reports.SchoolReports reports)
         {
             InitializeComponent();
 
@@ -36,6 +38,7 @@ namespace DrivingSchool
             _attendanceRepository = attendanceRepository;
             _lessonRepository = lessonRepository;
             _examResultRepository = examResultRepository;
+            _reports = reports ?? throw new ArgumentNullException(nameof(reports));
 
             SetupMainForm();
         }
@@ -89,6 +92,12 @@ namespace DrivingSchool
             journalsMenu.DropDownItems.Add(examsItem);
 
             ToolStripMenuItem reportsMenu = new ToolStripMenuItem("Отчеты");
+            reportsMenu.DropDownItems.Add("Справочники — Word", null,
+                (s, e) => ShowChild(() => ReportOptionsForm.Dictionaries(_reports)));
+            reportsMenu.DropDownItems.Add("Операции по студентам — Excel", null,
+                (s, e) => ShowChild(() => ReportOptionsForm.Operations(_reports)));
+            reportsMenu.DropDownItems.Add("Диаграмма посещаемости — PDF", null,
+                (s, e) => ShowChild(() => ReportOptionsForm.Attendance(_reports)));
 
             menuStrip.Items.Add(dictionariesMenu);
             menuStrip.Items.Add(journalsMenu);
