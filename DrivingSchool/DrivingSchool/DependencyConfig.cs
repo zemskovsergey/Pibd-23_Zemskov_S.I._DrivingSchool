@@ -28,6 +28,7 @@ namespace DrivingSchool
             builder.RegisterType<AttendanceRepository>().As<IAttendanceRepository>();
             builder.RegisterType<LessonRepository>().As<ILessonRepository>();
 
+            builder.RegisterType<Reports.SchoolReports>().AsSelf();
             builder.RegisterType<MainForm>().AsSelf();
             builder.RegisterType<AttendanceForm>().AsSelf();
             builder.RegisterType<CategoriesForm>().AsSelf();
